@@ -132,7 +132,7 @@ export function RecordForm({ cfg, open, onOpenChange, record, defaults }: { cfg:
                 {f.kind === "textarea" ? (
                   <Textarea id={id} value={String(v ?? "")} onChange={(e) => set(f.key, e.target.value)} rows={3} />
                 ) : f.kind === "select" || f.kind === "level" ? (
-                  <Select value={v === undefined || v === null || v === "" ? undefined : String(v)} onValueChange={(x) => set(f.key, f.kind === "level" ? Number(x) : x)}>
+                  <Select value={v === undefined || v === null || v === "" ? "" : String(v)} onValueChange={(x) => set(f.key, f.kind === "level" ? Number(x) : x)}>
                     <SelectTrigger id={id}><SelectValue placeholder="선택하세요" /></SelectTrigger>
                     <SelectContent>
                       {(f.kind === "level" ? ["1", "2", "3", "4", "5"] : f.options ?? []).map((o) => (

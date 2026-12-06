@@ -10,33 +10,231 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedResumeRouteImport } from './routes/_authenticated/resume'
+import { Route as AuthenticatedScheduleRouteImport } from './routes/_authenticated/schedule'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedMAchievementRouteImport } from './routes/_authenticated/m/achievement'
+import { Route as AuthenticatedMApplicationRouteImport } from './routes/_authenticated/m/application'
+import { Route as AuthenticatedMCertificateRouteImport } from './routes/_authenticated/m/certificate'
+import { Route as AuthenticatedMEmploymentRouteImport } from './routes/_authenticated/m/employment'
+import { Route as AuthenticatedMGoalRouteImport } from './routes/_authenticated/m/goal'
+import { Route as AuthenticatedMIncomeRouteImport } from './routes/_authenticated/m/income'
+import { Route as AuthenticatedMLearningRouteImport } from './routes/_authenticated/m/learning'
+import { Route as AuthenticatedMSkillRouteImport } from './routes/_authenticated/m/skill'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedResumeRoute = AuthenticatedResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedScheduleRoute = AuthenticatedScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedMAchievementRoute =
+  AuthenticatedMAchievementRouteImport.update({
+    id: '/m/achievement',
+    path: '/m/achievement',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMApplicationRoute =
+  AuthenticatedMApplicationRouteImport.update({
+    id: '/m/application',
+    path: '/m/application',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMCertificateRoute =
+  AuthenticatedMCertificateRouteImport.update({
+    id: '/m/certificate',
+    path: '/m/certificate',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMEmploymentRoute =
+  AuthenticatedMEmploymentRouteImport.update({
+    id: '/m/employment',
+    path: '/m/employment',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMGoalRoute = AuthenticatedMGoalRouteImport.update({
+  id: '/m/goal',
+  path: '/m/goal',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedMIncomeRoute = AuthenticatedMIncomeRouteImport.update({
+  id: '/m/income',
+  path: '/m/income',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedMLearningRoute = AuthenticatedMLearningRouteImport.update({
+  id: '/m/learning',
+  path: '/m/learning',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedMSkillRoute = AuthenticatedMSkillRouteImport.update({
+  id: '/m/skill',
+  path: '/m/skill',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/resume': typeof AuthenticatedResumeRoute
+  '/schedule': typeof AuthenticatedScheduleRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/m/achievement': typeof AuthenticatedMAchievementRoute
+  '/m/application': typeof AuthenticatedMApplicationRoute
+  '/m/certificate': typeof AuthenticatedMCertificateRoute
+  '/m/employment': typeof AuthenticatedMEmploymentRoute
+  '/m/goal': typeof AuthenticatedMGoalRoute
+  '/m/income': typeof AuthenticatedMIncomeRoute
+  '/m/learning': typeof AuthenticatedMLearningRoute
+  '/m/skill': typeof AuthenticatedMSkillRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/resume': typeof AuthenticatedResumeRoute
+  '/schedule': typeof AuthenticatedScheduleRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/m/achievement': typeof AuthenticatedMAchievementRoute
+  '/m/application': typeof AuthenticatedMApplicationRoute
+  '/m/certificate': typeof AuthenticatedMCertificateRoute
+  '/m/employment': typeof AuthenticatedMEmploymentRoute
+  '/m/goal': typeof AuthenticatedMGoalRoute
+  '/m/income': typeof AuthenticatedMIncomeRoute
+  '/m/learning': typeof AuthenticatedMLearningRoute
+  '/m/skill': typeof AuthenticatedMSkillRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/resume': typeof AuthenticatedResumeRoute
+  '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/m/achievement': typeof AuthenticatedMAchievementRoute
+  '/_authenticated/m/application': typeof AuthenticatedMApplicationRoute
+  '/_authenticated/m/certificate': typeof AuthenticatedMCertificateRoute
+  '/_authenticated/m/employment': typeof AuthenticatedMEmploymentRoute
+  '/_authenticated/m/goal': typeof AuthenticatedMGoalRoute
+  '/_authenticated/m/income': typeof AuthenticatedMIncomeRoute
+  '/_authenticated/m/learning': typeof AuthenticatedMLearningRoute
+  '/_authenticated/m/skill': typeof AuthenticatedMSkillRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/dashboard'
+    | '/profile'
+    | '/resume'
+    | '/schedule'
+    | '/settings'
+    | '/m/achievement'
+    | '/m/application'
+    | '/m/certificate'
+    | '/m/employment'
+    | '/m/goal'
+    | '/m/income'
+    | '/m/learning'
+    | '/m/skill'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/dashboard'
+    | '/profile'
+    | '/resume'
+    | '/schedule'
+    | '/settings'
+    | '/m/achievement'
+    | '/m/application'
+    | '/m/certificate'
+    | '/m/employment'
+    | '/m/goal'
+    | '/m/income'
+    | '/m/learning'
+    | '/m/skill'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/profile'
+    | '/_authenticated/resume'
+    | '/_authenticated/schedule'
+    | '/_authenticated/settings'
+    | '/_authenticated/m/achievement'
+    | '/_authenticated/m/application'
+    | '/_authenticated/m/certificate'
+    | '/_authenticated/m/employment'
+    | '/_authenticated/m/goal'
+    | '/_authenticated/m/income'
+    | '/_authenticated/m/learning'
+    | '/_authenticated/m/skill'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +246,162 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/resume': {
+      id: '/_authenticated/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof AuthenticatedResumeRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/schedule': {
+      id: '/_authenticated/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof AuthenticatedScheduleRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/m/achievement': {
+      id: '/_authenticated/m/achievement'
+      path: '/m/achievement'
+      fullPath: '/m/achievement'
+      preLoaderRoute: typeof AuthenticatedMAchievementRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/m/application': {
+      id: '/_authenticated/m/application'
+      path: '/m/application'
+      fullPath: '/m/application'
+      preLoaderRoute: typeof AuthenticatedMApplicationRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/m/certificate': {
+      id: '/_authenticated/m/certificate'
+      path: '/m/certificate'
+      fullPath: '/m/certificate'
+      preLoaderRoute: typeof AuthenticatedMCertificateRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/m/employment': {
+      id: '/_authenticated/m/employment'
+      path: '/m/employment'
+      fullPath: '/m/employment'
+      preLoaderRoute: typeof AuthenticatedMEmploymentRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/m/goal': {
+      id: '/_authenticated/m/goal'
+      path: '/m/goal'
+      fullPath: '/m/goal'
+      preLoaderRoute: typeof AuthenticatedMGoalRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/m/income': {
+      id: '/_authenticated/m/income'
+      path: '/m/income'
+      fullPath: '/m/income'
+      preLoaderRoute: typeof AuthenticatedMIncomeRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/m/learning': {
+      id: '/_authenticated/m/learning'
+      path: '/m/learning'
+      fullPath: '/m/learning'
+      preLoaderRoute: typeof AuthenticatedMLearningRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/m/skill': {
+      id: '/_authenticated/m/skill'
+      path: '/m/skill'
+      fullPath: '/m/skill'
+      preLoaderRoute: typeof AuthenticatedMSkillRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedResumeRoute: typeof AuthenticatedResumeRoute
+  AuthenticatedScheduleRoute: typeof AuthenticatedScheduleRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedMAchievementRoute: typeof AuthenticatedMAchievementRoute
+  AuthenticatedMApplicationRoute: typeof AuthenticatedMApplicationRoute
+  AuthenticatedMCertificateRoute: typeof AuthenticatedMCertificateRoute
+  AuthenticatedMEmploymentRoute: typeof AuthenticatedMEmploymentRoute
+  AuthenticatedMGoalRoute: typeof AuthenticatedMGoalRoute
+  AuthenticatedMIncomeRoute: typeof AuthenticatedMIncomeRoute
+  AuthenticatedMLearningRoute: typeof AuthenticatedMLearningRoute
+  AuthenticatedMSkillRoute: typeof AuthenticatedMSkillRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedResumeRoute: AuthenticatedResumeRoute,
+  AuthenticatedScheduleRoute: AuthenticatedScheduleRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedMAchievementRoute: AuthenticatedMAchievementRoute,
+  AuthenticatedMApplicationRoute: AuthenticatedMApplicationRoute,
+  AuthenticatedMCertificateRoute: AuthenticatedMCertificateRoute,
+  AuthenticatedMEmploymentRoute: AuthenticatedMEmploymentRoute,
+  AuthenticatedMGoalRoute: AuthenticatedMGoalRoute,
+  AuthenticatedMIncomeRoute: AuthenticatedMIncomeRoute,
+  AuthenticatedMLearningRoute: AuthenticatedMLearningRoute,
+  AuthenticatedMSkillRoute: AuthenticatedMSkillRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
